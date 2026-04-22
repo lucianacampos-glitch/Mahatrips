@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maha Trips — Viagens Transformacionais</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --cream:#F5F0E8;--cream2:#EDE6D6;--green-deep:#1C3A2A;--green-mid:#2D5A40;--green-light:#4A7C5F;--green-pale:#C8D9C8;--sand:#C4A882;--sand-light:#E8DCC8;--text-dark:#1A2518;--text-mid:#3D4F3A;--text-muted:#7A8A72
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(245,240,232,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,168,130,0.3)}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:0.15em;color:var(--green-deep);text-decoration:none}
+  .nav-logo span{color:var(--sand);font-style:italic}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--text-mid);transition:color 0.3s}
+  .nav-links a:hover{color:var(--green-deep)}
+  .nav-cta{background:var(--green-deep);color:var(--cream)!important;padding:0.55rem 1.4rem;border-radius:2px;letter-spacing:0.1em}
+  .nav-cta:hover{background:var(--green-mid)!important;color:var(--cream)!important}
+
+  /* HERO */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:80px}
+  .hero-left{display:flex;flex-direction:column;justify-content:center;padding:6rem 4rem 6rem 5rem;position:relative;z-index:2}
+  .hero-eyebrow{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sand);margin-bottom:1.8rem;display:flex;align-items:center;gap:1rem}
+  .hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--sand)}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:4.8rem;font-weight:300;line-height:1.1;color:var(--green-deep);margin-bottom:1.5rem}
+  .hero-title em{font-style:italic;color:var(--green-light)}
+  .hero-subtitle{font-size:1rem;line-height:1.8;color:var(--text-mid);max-width:420px;margin-bottom:3rem;font-weight:300}
+  .hero-actions{display:flex;gap:1.2rem;align-items:center}
+  .btn-primary{background:var(--green-deep);color:var(--cream);padding:0.9rem 2.2rem;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all 0.3s;display:inline-block}
+  .btn-primary:hover{background:var(--green-mid);transform:translateY(-1px)}
+  .btn-secondary{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-deep);text-decoration:none;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid var(--green-pale);padding-bottom:2px;transition:all 0.3s}
+  .btn-secondary:hover{color:var(--green-light);border-color:var(--green-light)}
+  .hero-right{position:relative;overflow:hidden}
+  .hero-badge{position:absolute;bottom:3rem;right:3rem;background:rgba(245,240,232,0.95);border:1px solid var(--sand-light);padding:1.5rem;border-radius:4px;text-align:center;backdrop-filter:blur(8px)}
+  .hero-badge-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--green-deep);line-height:1}
+  .hero-badge-text{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-top:4px}
+
+  /* MANIFESTO STRIP */
+  .manifesto{background:var(--green-deep);padding:2rem 5rem;display:flex;align-items:center;justify-content:center;gap:3rem;overflow:hidden}
+  .manifesto-item{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--sand-light);opacity:0.85;white-space:nowrap}
+  .manifesto-dot{width:5px;height:5px;border-radius:50%;background:var(--sand);opacity:0.5;flex-shrink:0}
+
+  /* SECTION COMMON */
+  section{padding:7rem 5rem}
+  .section-label{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sand);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+  .section-label::before{content:'';width:30px;height:1px;background:var(--sand)}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:300;color:var(--green-deep);line-height:1.2}
+
+  /* SOBRE */
+  .sobre{background:var(--cream2);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+  .sobre-text{padding:1rem 0}
+  .sobre-text p{color:var(--text-mid);line-height:1.9;font-weight:300;font-size:0.98rem;margin-bottom:1.5rem}
+  .sobre-values{display:flex;gap:2rem;margin-top:2.5rem}
+  .value-item{display:flex;flex-direction:column;gap:0.4rem}
+  .value-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--green-light);font-weight:300}
+  .value-desc{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted)}
+
+  /* DESTINOS */
+  .destinos{background:var(--cream)}
+  .destinos-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem}
+  .destinos-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem}
+  .destino-card{position:relative;overflow:hidden;border-radius:2px;cursor:pointer}
+  .destino-card:hover .destino-overlay{opacity:1}
+  .destino-card:hover .destino-img{transform:scale(1.04)}
+  .destino-img{width:100%;object-fit:cover;display:block;transition:transform 0.7s ease;filter:saturate(0.8)}
+  .destino-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(28,58,42,0.85) 0%, rgba(28,58,42,0.2) 50%, transparent 100%);opacity:0.7;transition:opacity 0.5s}
+  .destino-info{position:absolute;bottom:0;left:0;right:0;padding:2.5rem}
+  .destino-tag{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sand);margin-bottom:0.6rem}
+  .destino-name{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:white;line-height:1.1}
+  .destino-desc{font-size:0.82rem;color:rgba(255,255,255,0.75);margin-top:0.6rem;font-weight:300;line-height:1.6}
+  .destino-link{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sand);margin-top:1.2rem;text-decoration:none;border-bottom:1px solid rgba(196,168,130,0.4);padding-bottom:2px}
+
+  /* EXPERIENCIAS */
+  .experiencias{background:var(--green-deep)}
+  .experiencias .section-label{color:var(--sand)}
+  .experiencias .section-label::before{background:var(--sand)}
+  .experiencias .section-title{color:var(--cream)}
+  .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:4rem}
+  .exp-card{background:rgba(255,255,255,0.05);padding:2.5rem 2rem;border:1px solid rgba(196,168,130,0.15);transition:all 0.4s}
+  .exp-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(196,168,130,0.4)}
+  .exp-icon{font-size:1.8rem;margin-bottom:1.5rem}
+  .exp-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--cream);margin-bottom:0.8rem}
+  .exp-text{font-size:0.85rem;color:rgba(232,220,200,0.65);line-height:1.8;font-weight:300}
+
+  /* PROXIMAS VIAGENS */
+  .viagens{background:var(--cream2)}
+  .viagens-list{margin-top:4rem;display:flex;flex-direction:column;gap:0}
+  .viagem-item{display:grid;grid-template-columns:120px 1fr auto auto;align-items:center;gap:3rem;padding:2rem 0;border-bottom:1px solid rgba(196,168,130,0.3);transition:all 0.3s}
+  .viagem-item:first-child{border-top:1px solid rgba(196,168,130,0.3)}
+  .viagem-item:hover{padding-left:1rem;background:rgba(196,168,130,0.08)}
+  .viagem-data{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--sand);font-style:italic}
+  .viagem-info h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--green-deep);margin-bottom:0.3rem}
+  .viagem-info p{font-size:0.8rem;color:var(--text-muted);letter-spacing:0.05em}
+  .viagem-vagas{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-light);background:rgba(74,124,95,0.12);padding:0.4rem 1rem;border-radius:2px}
+  .viagem-vagas.poucas{color:#8B6914;background:rgba(139,105,20,0.12)}
+  .viagem-btn{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--green-deep);text-decoration:none;border:1px solid var(--green-pale);padding:0.6rem 1.4rem;border-radius:2px;transition:all 0.3s;cursor:pointer;background:none;font-family:'Jost',sans-serif}
+  .viagem-btn:hover{background:var(--green-deep);color:var(--cream);border-color:var(--green-deep)}
+
+  /* DEPOIMENTOS */
+  .depoimentos{background:var(--cream);text-align:center}
+  .dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem}
+  .dep-card{background:var(--cream2);padding:2.5rem 2rem;border-radius:2px;text-align:left;position:relative}
+  .dep-quote{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--sand);line-height:1;margin-bottom:1rem;font-weight:300}
+  .dep-text{font-size:0.9rem;line-height:1.8;color:var(--text-mid);font-style:italic;font-weight:300;margin-bottom:1.5rem}
+  .dep-author{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-light)}
+  .dep-dest{font-size:0.68rem;color:var(--text-muted);margin-top:2px}
+
+  /* INSTAGRAM */
+  .instagram{background:var(--green-deep);padding:5rem;text-align:center}
+  .instagram .section-label{justify-content:center}
+  .instagram .section-label::before{display:none}
+  .instagram .section-title{color:var(--cream);margin-bottom:0.8rem}
+  .insta-sub{color:rgba(232,220,200,0.6);font-size:0.9rem;margin-bottom:3rem;font-weight:300}
+  .insta-handle{display:inline-flex;align-items:center;gap:0.8rem;background:rgba(255,255,255,0.08);border:1px solid rgba(196,168,130,0.3);padding:0.9rem 2rem;border-radius:2px;text-decoration:none;color:var(--sand);font-size:0.82rem;letter-spacing:0.15em;text-transform:uppercase;transition:all 0.3s}
+  .insta-handle:hover{background:rgba(255,255,255,0.14);border-color:var(--sand)}
+  .insta-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:3rem auto;max-width:900px}
+  .insta-cell{aspect-ratio:1;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:0.85rem;font-style:italic;color:rgba(196,168,130,0.4);text-align:center;padding:0.5rem}
+
+  /* CONTATO */
+  .contato{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}
+  .contato-left{padding:7rem 5rem;background:var(--cream)}
+  .contato-right{padding:7rem 5rem;background:var(--green-deep)}
+  .contato-right .section-label{color:var(--sand)}
+  .contato-right .section-label::before{background:var(--sand)}
+  .contato-right .section-title{color:var(--cream);margin-bottom:2rem}
+  .form-group{margin-bottom:1.5rem}
+  .form-group label{display:block;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(232,220,200,0.6);margin-bottom:0.5rem}
+  .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(196,168,130,0.25);color:var(--cream);padding:0.8rem 1rem;font-family:'Jost',sans-serif;font-size:0.9rem;border-radius:2px;outline:none;transition:border-color 0.3s}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(196,168,130,0.6)}
+  .form-group select option{background:#1C3A2A;color:var(--cream)}
+  .form-group textarea{height:100px;resize:vertical}
+  .form-submit{width:100%;background:var(--sand);color:var(--green-deep);border:none;padding:1rem;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.3s;font-weight:500}
+  .form-submit:hover{background:#D4B892;transform:translateY(-1px)}
+  .contato-info p{font-size:0.88rem;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:1.5rem}
+  .contato-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.2rem;margin-top:2rem}
+  .contato-icon{width:36px;height:36px;background:var(--cream2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;margin-top:2px}
+  .contato-detail h4{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
+  .contato-detail p{font-size:0.88rem;color:var(--text-dark);font-weight:400}
+
+  /* FOOTER */
+  footer{background:var(--green-deep);padding:3rem 5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(196,168,130,0.15)}
+  .footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--cream);letter-spacing:0.15em}
+  .footer-logo span{color:var(--sand);font-style:italic}
+  .footer-text{font-size:0.72rem;color:rgba(232,220,200,0.4);letter-spacing:0.05em}
+  .footer-social{display:flex;gap:1rem}
+  .footer-social a{width:36px;height:36px;border:1px solid rgba(196,168,130,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--sand);text-decoration:none;font-size:0.75rem;transition:all 0.3s}
+  .footer-social a:hover{background:rgba(196,168,130,0.15);border-color:var(--sand)}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  .hero-left>*{animation:fadeUp 0.8s ease forwards;opacity:0}
+  .hero-eyebrow{animation-delay:0.1s}
+  .hero-title{animation-delay:0.25s}
+  .hero-subtitle{animation-delay:0.4s}
+  .hero-actions{animation-delay:0.55s}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    .hero{grid-template-columns:1fr;min-height:auto}
+    .hero-left{padding:5rem 2rem 3rem}
+    .hero-title{font-size:3rem}
+    .hero-right{height:300px}
+    .hero-badge{bottom:1.5rem;right:1.5rem;padding:1rem}
+    .manifesto{flex-direction:column;gap:1rem;padding:2rem}
+    section{padding:4rem 2rem}
+    .sobre{grid-template-columns:1fr;gap:3rem}
+    .destinos-grid{grid-template-columns:1fr}
+    .exp-grid{grid-template-columns:1fr}
+    .viagem-item{grid-template-columns:1fr;gap:0.8rem}
+    .dep-grid{grid-template-columns:1fr}
+    .insta-grid{grid-template-columns:repeat(3,1fr)}
+    .contato{grid-template-columns:1fr}
+    .contato-left,.contato-right{padding:4rem 2rem}
+    footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <a href="#" class="nav-logo">Maha<span>trips</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#destinos">Destinos</a></li>
+    <li><a href="#viagens">Próximas Viagens</a></li>
+    <li><a href="#contato" class="nav-cta">Quero Viajar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;padding-top:80px">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Viagens Transformacionais em Grupo</div>
+    <h1 class="hero-title">Viajar para<br><em>despertar</em><br>quem você é</h1>
+    <p class="hero-subtitle">Roteiros cuidadosamente curados para Bali e Índia, onde cada experiência é um convite ao autoconhecimento, à reconexão e à expansão da consciência.</p>
+    <div class="hero-actions">
+      <a href="#viagens" class="btn-primary">Ver Próximas Viagens</a>
+      <a href="#sobre" class="btn-secondary">Nossa Missão →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg width="100%" height="100%" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="min-height:500px;display:block">
+      <defs>
+        <linearGradient id="india-grad-hero" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#1C3A2A"/>
+          <stop offset="100%" stop-color="#2D5A40"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="700" fill="url(#india-grad-hero)"/>
+      <circle cx="300" cy="200" r="120" fill="none" stroke="#C4A882" stroke-width="1" opacity="0.3"/>
+      <circle cx="300" cy="200" r="80" fill="none" stroke="#C4A882" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="300" cy="200" r="45" fill="#C8D9C8" opacity="0.15"/>
+      <circle cx="300" cy="200" r="20" fill="#C4A882" opacity="0.3"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(0,300,200)"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(45,300,200)"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(90,300,200)"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(135,300,200)"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(180,300,200)"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(225,300,200)"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(270,300,200)"/>
+      <ellipse cx="300" cy="200" rx="30" ry="70" fill="#4A7C5F" opacity="0.35" transform="rotate(315,300,200)"/>
+      <ellipse cx="300" cy="500" rx="500" ry="300" fill="#1C3A2A" opacity="0.5"/>
+      <polygon points="180,480 300,280 420,480" fill="#1C3A2A" opacity="0.6"/>
+      <polygon points="220,480 300,320 380,480" fill="#243D2E" opacity="0.5"/>
+      <rect x="285" y="400" width="30" height="80" fill="#1C3A2A" opacity="0.7"/>
+      <line x1="0" y1="480" x2="600" y2="480" stroke="#C4A882" stroke-width="0.5" opacity="0.2"/>
+      <text x="300" y="600" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="18" fill="#C4A882" opacity="0.6" font-style="italic">Bali • Índia</text>
+      <rect x="20" y="100" width="40" height="1" fill="#C4A882" opacity="0.4"/>
+      <rect x="20" y="110" width="20" height="1" fill="#C4A882" opacity="0.3"/>
+      <rect x="540" y="100" width="40" height="1" fill="#C4A882" opacity="0.4"/>
+      <rect x="560" y="110" width="20" height="1" fill="#C4A882" opacity="0.3"/>
+    </svg>
+    <div class="hero-badge">
+      <div class="hero-badge-num">50+</div>
+      <div class="hero-badge-text">Viajantes transformados</div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<div class="manifesto">
+  <span class="manifesto-item">Consciência em movimento</span>
+  <span class="manifesto-dot"></span>
+  <span class="manifesto-item">Conexão com o sagrado</span>
+  <span class="manifesto-dot"></span>
+  <span class="manifesto-item">Comunidade que transforma</span>
+  <span class="manifesto-dot"></span>
+  <span class="manifesto-item">Retornar diferente</span>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-visual">
+    <svg width="100%" height="480" viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg">
+      <rect width="500" height="480" rx="2" fill="#2D5A40"/>
+      <circle cx="250" cy="180" r="100" fill="none" stroke="#C4A882" stroke-width="1" opacity="0.4"/>
+      <circle cx="250" cy="180" r="60" fill="#4A7C5F" opacity="0.3"/>
+      <ellipse cx="250" cy="180" rx="25" ry="60" fill="#C8D9C8" opacity="0.2" transform="rotate(30,250,180)"/>
+      <ellipse cx="250" cy="180" rx="25" ry="60" fill="#C8D9C8" opacity="0.2" transform="rotate(90,250,180)"/>
+      <ellipse cx="250" cy="180" rx="25" ry="60" fill="#C8D9C8" opacity="0.2" transform="rotate(150,250,180)"/>
+      <text x="250" y="360" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="28" fill="#E8DCC8" opacity="0.8" font-weight="300">Viaje. Desperte. Seja.</text>
+      <text x="250" y="395" text-anchor="middle" font-family="'Jost', sans-serif" font-size="11" fill="#C4A882" opacity="0.6" letter-spacing="3">MAHA TRIPS</text>
+      <line x1="80" y1="415" x2="420" y2="415" stroke="#C4A882" stroke-width="0.5" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="sobre-text">
+    <div class="section-label">Nossa Essência</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Viagens que mudam<br>a maneira de ver<br>o mundo — e você</h2>
+    <p>Maha Trips nasceu do desejo de criar experiências que vão muito além do turismo convencional. Cada roteiro é desenhado para provocar encontros reais: com culturas milenares, com a natureza, com outras almas e, sobretudo, com você mesmo.</p>
+    <p>Em grupos pequenos e intencionais, acompanhamos cada viajante em uma jornada de imersão, autoconhecimento e transformação genuína. Bali e Índia são nossos portais — destinos onde o espiritual e o terreno se encontram de forma única.</p>
+    <div class="sobre-values">
+      <div class="value-item">
+        <span class="value-num">12+</span>
+        <span class="value-desc">Destinos sagrados</span>
+      </div>
+      <div class="value-item">
+        <span class="value-num">8</span>
+        <span class="value-desc">Grupos por ano</span>
+      </div>
+      <div class="value-item">
+        <span class="value-num">100%</span>
+        <span class="value-desc">Curadoria própria</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINOS -->
+<section class="destinos" id="destinos">
+  <div class="destinos-header">
+    <div>
+      <div class="section-label">Para onde vamos</div>
+      <h2 class="section-title">Dois portais.<br>Infinitas transformações.</h2>
+    </div>
+  </div>
+  <div class="destinos-grid">
+    <div class="destino-card">
+      <svg width="100%" height="520" viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bali-grad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#0A2018"/>
+            <stop offset="60%" stop-color="transparent"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="520" fill="#1A4A3A"/>
+        <ellipse cx="300" cy="300" rx="400" ry="280" fill="#0F3028" opacity="0.6"/>
+        <path d="M0,300 Q150,240 300,270 Q450,300 600,260 L600,520 L0,520Z" fill="#1C4A35" opacity="0.7"/>
+        <path d="M0,340 Q150,300 300,320 Q450,340 600,310 L600,520 L0,520Z" fill="#163D2C" opacity="0.8"/>
+        <path d="M0,380 Q150,350 300,365 Q450,380 600,355 L600,520 L0,520Z" fill="#102E20"/>
+        <circle cx="300" cy="150" r="60" fill="#C4A882" opacity="0.2"/>
+        <circle cx="300" cy="150" r="35" fill="#C4A882" opacity="0.3"/>
+        <circle cx="300" cy="150" r="18" fill="#E8DCC8" opacity="0.4"/>
+        <polygon points="260,320 300,200 340,320" fill="#0F3028"/>
+        <rect x="288" y="280" width="24" height="40" fill="#0F3028"/>
+        <rect width="600" height="520" fill="url(#bali-grad)" opacity="0.5"/>
+      </svg>
+      <div class="destino-overlay"></div>
+      <div class="destino-info">
+        <div class="destino-tag">Indonésia</div>
+        <div class="destino-name">Bali</div>
+        <div class="destino-desc">Terraços de arroz, templos sagrados, yoga ao amanhecer e imersão na espiritualidade balinesa. Uma ilha que ressoa com a alma.</div>
+        <a href="#viagens" class="destino-link">Explorar roteiros →</a>
+      </div>
+    </div>
+    <div class="destino-card">
+      <svg width="100%" height="520" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="india-glow" cx="50%" cy="55%" r="40%">
+            <stop offset="0%" stop-color="#C4A882" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <linearGradient id="india-grad2" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#1A0E05"/>
+            <stop offset="50%" stop-color="transparent"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="520" fill="#2D1A0A"/>
+        <ellipse cx="200" cy="350" rx="400" ry="180" fill="#1A0E05" opacity="0.6"/>
+        <ellipse cx="200" cy="220" rx="70" ry="80" fill="#4A3020" opacity="0.7"/>
+        <ellipse cx="200" cy="200" rx="45" ry="55" fill="#3A2515" opacity="0.8"/>
+        <ellipse cx="200" cy="185" rx="25" ry="35" fill="#2A1A0A"/>
+        <polygon points="190,155 200,120 210,155" fill="#C4A882" opacity="0.6"/>
+        <rect x="130" y="200" width="12" height="80" fill="#2A1A0A"/>
+        <ellipse cx="136" cy="195" rx="10" ry="15" fill="#2A1A0A"/>
+        <rect x="258" y="200" width="12" height="80" fill="#2A1A0A"/>
+        <ellipse cx="264" cy="195" rx="10" ry="15" fill="#2A1A0A"/>
+        <rect x="0" y="350" width="400" height="170" fill="#1A0E05"/>
+        <ellipse cx="200" cy="390" rx="70" ry="30" fill="#C4A882" opacity="0.08"/>
+        <circle cx="80" cy="80" r="1.5" fill="#E8DCC8" opacity="0.6"/>
+        <circle cx="160" cy="50" r="1" fill="#E8DCC8" opacity="0.5"/>
+        <circle cx="320" cy="90" r="1.5" fill="#E8DCC8" opacity="0.5"/>
+        <circle cx="350" cy="40" r="1" fill="#E8DCC8" opacity="0.4"/>
+        <rect width="400" height="520" fill="url(#india-glow)"/>
+        <rect width="400" height="520" fill="url(#india-grad2)" opacity="0.6"/>
+      </svg>
+      <div class="destino-overlay"></div>
+      <div class="destino-info">
+        <div class="destino-tag">Índia</div>
+        <div class="destino-name">Índia</div>
+        <div class="destino-desc">Do Ganges sagrado aos palácios de Rajastão. Ayurveda, meditação, mantras e uma ancestralidade que transforma cada sentido.</div>
+        <a href="#viagens" class="destino-link">Explorar roteiros →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIAS -->
+<section class="experiencias">
+  <div class="section-label">O que vivemos juntos</div>
+  <h2 class="section-title">Cada viagem é uma<br>jornada completa</h2>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-icon">🌿</div>
+      <h3 class="exp-title">Yoga &amp; Meditação</h3>
+      <p class="exp-text">Práticas diárias guiadas em locais sagrados — do amanhecer nos terraços de Ubud às margens do Rio Ganges em Rishikesh.</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🏛️</div>
+      <h3 class="exp-title">Imersão Cultural</h3>
+      <p class="exp-text">Visitas a templos, cerimônias locais, conversas com líderes espirituais e experiências que não estão em nenhum guia turístico.</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🍃</div>
+      <h3 class="exp-title">Bem-estar Holístico</h3>
+      <p class="exp-text">Tratamentos de Ayurveda, culinária consciente, banhos de cachoeira e rituais de cura presentes em cada destino visitado.</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">👥</div>
+      <h3 class="exp-title">Grupo Intencional</h3>
+      <p class="exp-text">Grupos pequenos (máx. 15 pessoas) selecionados para garantir conexão genuína, segurança e suporte mútuo durante toda a jornada.</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">🗺️</div>
+      <h3 class="exp-title">Roteiro Curado</h3>
+      <p class="exp-text">Cada detalhe pensado: hospedagens com propósito, refeições vegetarianas e veganas, translados e guias locais apaixonados.</p>
+    </div>
+    <div class="exp-card">
+      <div class="exp-icon">✨</div>
+      <h3 class="exp-title">Suporte Integral</h3>
+      <p class="exp-text">Acompanhamento antes, durante e após a viagem. Porque a transformação começa na intenção e continua muito depois do retorno.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMAS VIAGENS -->
+<section class="viagens" id="viagens">
+  <div class="section-label">Agenda 2025/2026</div>
+  <h2 class="section-title">Próximas<br>Expedições</h2>
+  <div class="viagens-list">
+    <div class="viagem-item">
+      <div class="viagem-data">Jul 2025</div>
+      <div class="viagem-info">
+        <h3>Bali Essencial — Ubud &amp; Nusa Penida</h3>
+        <p>10 dias · 14 pessoas · Inclui retiro de yoga em Ubud e cerimônias balinesas</p>
+      </div>
+      <span class="viagem-vagas poucas">3 vagas</span>
+      <button class="viagem-btn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Reservar</button>
+    </div>
+    <div class="viagem-item">
+      <div class="viagem-data">Set 2025</div>
+      <div class="viagem-info">
+        <h3>Índia Sagrada — Rajastão &amp; Rishikesh</h3>
+        <p>14 dias · 12 pessoas · Do deserto de Jaisalmer ao yoga no Himalaia</p>
+      </div>
+      <span class="viagem-vagas">8 vagas</span>
+      <button class="viagem-btn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Reservar</button>
+    </div>
+    <div class="viagem-item">
+      <div class="viagem-data">Nov 2025</div>
+      <div class="viagem-info">
+        <h3>Bali Profundo — Ubud, Sidemen &amp; Munduk</h3>
+        <p>12 dias · 10 pessoas · Imersão em aldeias, culinária local e terapias holísticas</p>
+      </div>
+      <span class="viagem-vagas">10 vagas</span>
+      <button class="viagem-btn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Reservar</button>
+    </div>
+    <div class="viagem-item">
+      <div class="viagem-data">Jan 2026</div>
+      <div class="viagem-info">
+        <h3>Índia Mística — Kerala &amp; Tamil Nadu</h3>
+        <p>12 dias · 12 pessoas · Ayurveda, templos do sul e o backwaters de Kerala</p>
+      </div>
+      <span class="viagem-vagas">12 vagas</span>
+      <button class="viagem-btn" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Reservar</button>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="section-label" style="justify-content:center;padding-left:0">
+    <div style="width:30px;height:1px;background:var(--sand)"></div>
+    Quem já viajou
+  </div>
+  <h2 class="section-title" style="margin-bottom:0.5rem">Palavras de quem<br>retornou transformado</h2>
+  <div class="dep-grid">
+    <div class="dep-card">
+      <div class="dep-quote">"</div>
+      <p class="dep-text">A viagem para Bali com a Maha foi a experiência mais transformadora da minha vida. Voltei sendo uma pessoa completamente diferente — mais leve, mais inteira, mais eu.</p>
+      <div class="dep-author">Renata M.</div>
+      <div class="dep-dest">Bali Essencial, 2024</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-quote">"</div>
+      <p class="dep-text">O grupo, os lugares, a curadoria impecável — tudo se somou para criar algo que vai muito além de uma viagem. Foi um portal. Já estou me inscrevendo para a Índia.</p>
+      <div class="dep-author">Carlos A.</div>
+      <div class="dep-dest">Bali Profundo, 2024</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-quote">"</div>
+      <p class="dep-text">Nunca imaginei que viajar em grupo pudesse ser tão profundo e tão seguro ao mesmo tempo. A Maha cria um espaço único de confiança e transformação genuína.</p>
+      <div class="dep-author">Fernanda L.</div>
+      <div class="dep-dest">Índia Sagrada, 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<div class="instagram">
+  <div class="section-label" style="justify-content:center">Siga a jornada</div>
+  <h2 class="section-title">@mahatrips_</h2>
+  <p class="insta-sub">Momentos, histórias e inspirações de cada expedição</p>
+  <div class="insta-grid">
+    <div class="insta-cell">Ubud,<br>Bali</div>
+    <div class="insta-cell">Ganges,<br>Índia</div>
+    <div class="insta-cell">Yoga ao<br>amanhecer</div>
+    <div class="insta-cell">Templos<br>sagrados</div>
+    <div class="insta-cell">Conexões<br>reais</div>
+  </div>
+  <a href="https://www.instagram.com/mahatrips_/" target="_blank" class="insta-handle">Ver no Instagram →</a>
+</div>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="contato-left">
+    <div class="section-label">Vamos conversar</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Pronto para<br>a sua próxima<br>transformação?</h2>
+    <div class="contato-info">
+      <p>Entre em contato para saber mais sobre as próximas expedições, tirar dúvidas sobre os roteiros ou reservar sua vaga. Respondemos com carinho e atenção a cada mensagem.</p>
+    </div>
+    <div class="contato-item">
+      <div class="contato-icon">✉</div>
+      <div class="contato-detail">
+        <h4>Email</h4>
+        <p>contato@mahatrips.com</p>
+      </div>
+    </div>
+    <div class="contato-item">
+      <div class="contato-icon">📱</div>
+      <div class="contato-detail">
+        <h4>WhatsApp</h4>
+        <p>+55 (XX) XXXXX-XXXX</p>
+      </div>
+    </div>
+    <div class="contato-item">
+      <div class="contato-icon">📍</div>
+      <div class="contato-detail">
+        <h4>Instagram</h4>
+        <p>@mahatrips_</p>
+      </div>
+    </div>
+  </div>
+  <div class="contato-right">
+    <div class="section-label">Reserva de vaga</div>
+    <h2 class="section-title">Quero viajar<br>com a Maha</h2>
+    <div style="margin-top:2rem">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Destino de interesse</label>
+        <select>
+          <option>Bali — Ubud &amp; Nusa Penida (Jul 2025)</option>
+          <option>Índia — Rajastão &amp; Rishikesh (Set 2025)</option>
+          <option>Bali — Ubud, Sidemen &amp; Munduk (Nov 2025)</option>
+          <option>Índia — Kerala &amp; Tamil Nadu (Jan 2026)</option>
+          <option>Ainda não sei, quero conhecer mais</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea placeholder="Conte um pouco sobre você e sua motivação para viajar..."></textarea>
+      </div>
+      <button class="form-submit">Enviar mensagem →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Maha<span>trips</span></div>
+  <div class="footer-text">© 2025 Maha Trips · Viagens Transformacionais</div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/mahatrips_/" target="_blank" title="Instagram">IG</a>
+    <a href="#contato" title="WhatsApp">WA</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.viagem-item').forEach(item => {
+  item.addEventListener('mouseenter', () => item.style.paddingLeft = '1rem');
+  item.addEventListener('mouseleave', () => item.style.paddingLeft = '0');
+});
+</script>
+
+</body>
+</html>
